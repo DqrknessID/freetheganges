@@ -4,6 +4,7 @@ import { initSmoothScroll, scrollToTop, stopLenis, startLenis } from './utils/sm
 import { ThemeProvider } from './utils/ThemeContext';
 import { ActiveView } from './types';
 import { AlertTicker } from './components/layout/AlertTicker';
+import { EntryLoader } from './components/layout/EntryLoader';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { MethodologyModal } from './components/layout/MethodologyModal';
@@ -84,6 +85,7 @@ export const App: React.FC = () => {
 
   return (
     <ThemeProvider>
+      <EntryLoader />
       <div className="min-h-screen bg-base text-text-primary flex flex-col font-sans selection:bg-brand-emerald/20 selection:text-text-primary transition-colors duration-200">
         {/* Telemetry alert channel: accessible for assistive tools and telemetry subscriptions */}
         <div className="sr-only">
