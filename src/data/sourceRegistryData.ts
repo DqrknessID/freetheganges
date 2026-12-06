@@ -82,7 +82,7 @@ export const sourceRegistryData: SourceRegistryEntry[] = [
     datasetName: 'Illustrative Real-Time Basin Simulator Dataset',
     provider: 'Free The Ganges Research Lab',
     providerShortCode: 'UNEP',
-    sourceUrl: 'https://freetheganges.org/data/simulated-baseline',
+    sourceUrl: '',
     dataType: 'ILLUSTRATIVE_DEMO',
     provenanceTier: 'Tier 3',
     geographicCoverage: 'GBM Regional Synthetic Grid',

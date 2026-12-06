@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ResearchReportsView } from '../components/research/ResearchReportsView';
+import { publicationsData } from '../data/publicationsData';
 
 describe('Tier 2: Research & Reports Hub and Source Registry', () => {
   it('renders research view with publications tab active by default', () => {
@@ -200,5 +201,12 @@ describe('Tier 2: Research & Reports Hub and Source Registry', () => {
     expect(screen.getByText(/Prof. R. K. Sinha/i)).toBeInTheDocument();
     expect(screen.getByText(/#Gangetic Dolphin/i)).toBeInTheDocument();
     expect(screen.getByText(/#Hilsa Migration/i)).toBeInTheDocument();
+  });
+
+  it('ensures every publication reference is a valid https://doi.org/ URL', () => {
+    expect(publicationsData.length).toBeGreaterThanOrEqual(15);
+    for (const pub of publicationsData) {
+      expect(pub.doiOrReference).toMatch(/^https:\/\/doi\.org\/10\.\d{4,9}\/\S+$/);
+    }
   });
 });

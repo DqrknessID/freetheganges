@@ -7,6 +7,8 @@ interface PublicationCardProps {
 }
 
 export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: pub }) => {
+  const isExternalUrl = /^https?:\/\//i.test(pub.doiOrReference);
+
   const handleDownload = () => {
     // Generates a mock document blob trigger for verified research reports
     const mockContent = `FREE THE GANGES RESEARCH REPOSITORY\n` +
@@ -101,15 +103,22 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
             <span>Download Brief</span>
           </button>
 
-          <a
-            href={pub.doiOrReference}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] px-3 flex items-center gap-1.5 text-brand-cobaltDeep dark:text-[#DCE6FF] hover:underline text-xs font-semibold"
-          >
-            <span>Inspect Publication Reference</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          {isExternalUrl ? (
+            <a
+              href={pub.doiOrReference}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={pub.doiOrReference}
+              className="min-h-[44px] px-3 flex items-center gap-1.5 text-brand-cobaltDeep dark:text-[#DCE6FF] hover:underline text-xs font-semibold"
+            >
+              <span>Inspect Publication Reference</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <span className="min-h-[44px] px-3 flex items-center text-text-secondary text-xs font-mono">
+              Ref: {pub.doiOrReference}
+            </span>
+          )}
         </div>
       </div>
     </article>
