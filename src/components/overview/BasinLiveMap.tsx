@@ -75,7 +75,9 @@ export const BasinLiveMap: React.FC<BasinLiveMapProps> = ({ onNavigate }) => {
 
       // Render River Paths using Logo Cobalt / Emerald / Deep Indigo
       riverLayersRef.current = [];
-      riverPaths.forEach((river) => {
+      riverPaths
+        .filter((river) => river.id !== 'riv-brahmaputra')
+        .forEach((river) => {
         const riverColor = isDark
           ? river.system === 'Brahmaputra'
             ? '#34D399'

@@ -161,7 +161,9 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
 
     if (!showRivers) return;
 
-    riverPaths.forEach((river) => {
+    riverPaths
+      .filter((river) => river.id !== 'riv-brahmaputra')
+      .forEach((river) => {
       // Filter by search query if applicable
       if (searchQuery.trim().length > 0) {
         const q = searchQuery.toLowerCase();
