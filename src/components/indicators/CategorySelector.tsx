@@ -13,8 +13,8 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
   onSelectCategory,
 }) => {
   return (
-    <div className="border-b border-border-subtle overflow-x-auto pb-1" aria-label="Environmental Indicator Categories">
-      <div className="flex items-center gap-2 pb-1 min-w-max">
+    <div className="border-b-2 border-ink overflow-x-auto pt-2.5 pb-3 px-1.5 -mx-1.5" aria-label="Environmental Indicator Categories">
+      <div className="flex items-center gap-2.5 py-1 min-w-max">
         {categories.map((category) => {
           const isActive = activeCategory === category;
           return (
@@ -23,10 +23,10 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
               type="button"
               aria-pressed={isActive}
               onClick={() => onSelectCategory(category)}
-              className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-medium transition-all focus:outline-none focus:ring-1 focus:ring-border-strong ${
+              className={`min-h-[44px] px-4 py-2 rounded-full text-xs transition-all focus:outline-none focus:ring-2 focus:ring-brand-cobalt ${
                 isActive
-                  ? 'bg-surface-elevated text-text-primary border border-border-strong shadow-sm font-semibold'
-                  : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated border border-transparent'
+                  ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm font-semibold'
+                  : 'text-text-secondary font-medium hover:text-text-primary hover:bg-surface-elevated border-2 border-transparent'
               }`}
             >
               {category}

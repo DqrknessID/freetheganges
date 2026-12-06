@@ -49,15 +49,15 @@ export const LayerFilterPanel: React.FC<LayerFilterPanelProps> = ({
     <aside
       data-lenis-prevent
       style={{ touchAction: 'pan-y' }}
-      className="w-full lg:w-80 h-full bg-surface border-r border-border-subtle flex flex-col shrink-0 overflow-y-auto p-4 space-y-5"
+      className="w-full lg:w-80 h-full bg-surface border-r-2 border-ink flex flex-col shrink-0 overflow-y-auto p-4 space-y-5"
     >
       {onClose && (
-        <div className="flex items-center justify-between lg:hidden pb-2 border-b border-border-subtle">
-          <span className="text-xs font-semibold text-white">Layers & Filters</span>
+        <div className="flex items-center justify-between lg:hidden pb-2 border-b-2 border-ink">
+          <span className="text-xs font-semibold text-text-primary">Layers &amp; Filters</span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-3 py-1.5 rounded bg-surface-elevated border border-border-subtle text-text-secondary hover:text-text-primary text-xs flex items-center gap-1.5"
+            className="min-h-[44px] px-3 py-1.5 rounded-full bg-surface-elevated border-2 border-ink text-text-primary hover:bg-surface-hover text-xs font-semibold flex items-center gap-1.5"
             aria-label="Back to Map"
           >
             <X className="w-4 h-4" />
@@ -83,7 +83,7 @@ export const LayerFilterPanel: React.FC<LayerFilterPanelProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search river, city, facility..."
-            className="w-full h-9 pl-8 pr-3 bg-base border border-border-subtle rounded text-xs text-text-primary placeholder:text-text-secondary focus:border-border-strong focus:outline-none"
+            className="w-full h-9 pl-8 pr-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary placeholder:text-text-muted focus:border-ink focus:outline-none"
           />
         </div>
       </div>
@@ -91,78 +91,78 @@ export const LayerFilterPanel: React.FC<LayerFilterPanelProps> = ({
       {/* Cartographic Layers */}
       <div className="space-y-2">
         <span className="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
-          <Layers className="w-3.5 h-3.5 text-text-secondary" />
+          <Layers className="w-3.5 h-3.5 text-brand-cobalt" />
           Cartographic Layers
         </span>
 
         <div className="space-y-1.5">
-          <label className="flex items-center justify-between p-2 rounded bg-surface-elevated border border-border-subtle hover:border-border-strong cursor-pointer min-h-[44px]">
+          <label className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated border border-border-subtle hover:border-ink cursor-pointer min-h-[44px] transition-colors">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-0.5 bg-text-secondary rounded-full" />
-              <span className="text-xs text-text-primary">River Trajectories (15)</span>
+              <span className="w-3 h-1 bg-brand-cobalt rounded-full" />
+              <span className="text-xs text-text-primary font-medium">River Trajectories (15)</span>
             </div>
             <input
               type="checkbox"
               aria-label="River Trajectories"
               checked={showRivers}
               onChange={(e) => onToggleRivers(e.target.checked)}
-              className="rounded border-border-strong text-text-primary focus:ring-border-strong min-h-[20px] min-w-[20px]"
+              className="rounded border-ink text-brand-emerald focus:ring-brand-cobalt min-h-[20px] min-w-[20px] accent-brand-emerald"
             />
           </label>
 
-          <label className="flex items-center justify-between p-2 rounded bg-surface-elevated border border-border-subtle hover:border-border-strong cursor-pointer min-h-[44px]">
+          <label className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated border border-border-subtle hover:border-ink cursor-pointer min-h-[44px] transition-colors">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-accent-red" />
-              <span className="text-xs text-text-primary">Pollution Hotspots (11)</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-brand-crimson border border-ink" />
+              <span className="text-xs text-text-primary font-medium">Pollution Hotspots (11)</span>
             </div>
             <input
               type="checkbox"
               aria-label="Pollution Hotspots"
               checked={showHotspots}
               onChange={(e) => onToggleHotspots(e.target.checked)}
-              className="rounded border-border-strong text-accent-red focus:ring-accent-red min-h-[20px] min-w-[20px]"
+              className="rounded border-ink text-brand-crimson focus:ring-brand-crimson min-h-[20px] min-w-[20px] accent-brand-crimson"
             />
           </label>
 
-          <label className="flex items-center justify-between p-2 rounded bg-surface-elevated border border-border-subtle hover:border-border-strong cursor-pointer min-h-[44px]">
+          <label className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated border border-border-subtle hover:border-ink cursor-pointer min-h-[44px] transition-colors">
             <div className="flex items-center gap-2">
               <Building2 className="w-3.5 h-3.5 text-text-secondary" />
-              <span className="text-xs text-text-primary">Industrial Facilities (17)</span>
+              <span className="text-xs text-text-primary font-medium">Industrial Facilities (17)</span>
             </div>
             <input
               type="checkbox"
               aria-label="Industrial Facilities"
               checked={showIndustries}
               onChange={(e) => onToggleIndustries(e.target.checked)}
-              className="rounded border-border-strong text-text-primary focus:ring-border-strong min-h-[20px] min-w-[20px]"
+              className="rounded border-ink text-brand-emerald focus:ring-brand-cobalt min-h-[20px] min-w-[20px] accent-brand-emerald"
             />
           </label>
 
-          <label className="flex items-center justify-between p-2 rounded bg-surface-elevated border border-border-subtle hover:border-border-strong cursor-pointer min-h-[44px]">
+          <label className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated border border-border-subtle hover:border-ink cursor-pointer min-h-[44px] transition-colors">
             <div className="flex items-center gap-2">
-              <Droplets className="w-3.5 h-3.5 text-text-secondary" />
-              <span className="text-xs text-text-primary">Monitoring Stations (16)</span>
+              <Droplets className="w-3.5 h-3.5 text-brand-cobalt" />
+              <span className="text-xs text-text-primary font-medium">Monitoring Stations (16)</span>
             </div>
             <input
               type="checkbox"
               aria-label="Monitoring Stations"
               checked={showStations}
               onChange={(e) => onToggleStations(e.target.checked)}
-              className="rounded border-border-strong text-text-primary focus:ring-border-strong min-h-[20px] min-w-[20px]"
+              className="rounded border-ink text-brand-emerald focus:ring-brand-cobalt min-h-[20px] min-w-[20px] accent-brand-emerald"
             />
           </label>
 
-          <label className="flex items-center justify-between p-2 rounded bg-surface-elevated border border-border-subtle hover:border-border-strong cursor-pointer min-h-[44px]">
+          <label className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated border border-border-subtle hover:border-ink cursor-pointer min-h-[44px] transition-colors">
             <div className="flex items-center gap-2">
-              <Trees className="w-3.5 h-3.5 text-text-secondary" />
-              <span className="text-xs text-text-primary">Ecological Zones (7)</span>
+              <Trees className="w-3.5 h-3.5 text-brand-emerald" />
+              <span className="text-xs text-text-primary font-medium">Ecological Zones (7)</span>
             </div>
             <input
               type="checkbox"
               aria-label="Ecological Zones"
               checked={showEcoZones}
               onChange={(e) => onToggleEcoZones(e.target.checked)}
-              className="rounded border-border-strong text-text-primary focus:ring-border-strong min-h-[20px] min-w-[20px]"
+              className="rounded border-ink text-brand-emerald focus:ring-brand-cobalt min-h-[20px] min-w-[20px] accent-brand-emerald"
             />
           </label>
         </div>
@@ -171,7 +171,7 @@ export const LayerFilterPanel: React.FC<LayerFilterPanelProps> = ({
       {/* Severity Filter */}
       <div className="space-y-2">
         <span className="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
-          <Filter className="w-3.5 h-3.5 text-text-secondary" />
+          <Filter className="w-3.5 h-3.5 text-brand-cobalt" />
           Degradation Severity
         </span>
         <div className="grid grid-cols-2 gap-2">
@@ -180,10 +180,10 @@ export const LayerFilterPanel: React.FC<LayerFilterPanelProps> = ({
               key={sev}
               type="button"
               onClick={() => onSelectSeverity(sev)}
-              className={`min-h-[44px] px-3 py-1.5 rounded text-xs font-medium border text-center transition-colors ${
+              className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs text-center transition-colors ${
                 selectedSeverity === sev
-                  ? 'bg-surface-elevated border-border-strong text-accent-cyan font-semibold shadow-sm'
-                  : 'bg-surface border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
+                  ? 'bg-brand-cobaltSoft border-2 border-ink text-accent-cyan font-bold shadow-ink-sm'
+                  : 'bg-surface border border-border-subtle text-text-secondary font-medium hover:text-text-primary hover:border-ink'
               }`}
             >
               {sev}
@@ -194,10 +194,10 @@ export const LayerFilterPanel: React.FC<LayerFilterPanelProps> = ({
 
       {/* Basin Bounding Box Notice */}
       <div className="pt-2 border-t border-border-subtle space-y-1 text-xs text-text-secondary">
-        <div className="text-text-secondary">Rigorous Spatial Bounds:</div>
+        <div className="text-text-primary font-semibold">Rigorous Spatial Bounds:</div>
         <div>Lat: <span className="font-mono">20.0000°N to 32.0000°N</span></div>
         <div>Lng: <span className="font-mono">73.0000°E to 98.0000°E</span></div>
-        <div className="text-text-secondary pt-1">Passes Geospatial Bounding Audit</div>
+        <div className="text-brand-emeraldDark dark:text-[#6EE7B7] font-medium pt-1">Passes Geospatial Bounding Audit</div>
       </div>
     </aside>
   );

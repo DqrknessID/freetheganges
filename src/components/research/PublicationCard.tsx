@@ -33,10 +33,10 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
   };
 
   return (
-    <article className="bg-surface border border-border-subtle rounded-xl p-6 space-y-4 hover:border-border-strong transition-colors">
+    <article className="bg-surface border-2 border-ink rounded-2xl p-6 space-y-4 shadow-ink-sm hover:shadow-ink transition-all">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-mono font-medium text-text-secondary">
+          <span className="px-2.5 py-0.5 rounded-full bg-brand-cobaltSoft text-brand-cobaltDeep dark:text-[#DCE6FF] border border-brand-cobalt/40 text-[11px] font-mono font-semibold">
             {pub.category}
           </span>
           <span className="text-xs text-text-secondary">
@@ -44,25 +44,25 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
           </span>
         </div>
         <span className="text-xs text-text-secondary font-mono">
-          Confidence: <span className="text-text-primary font-semibold">{pub.confidenceLevel}</span>
+          Confidence: <span className="text-text-primary font-bold">{pub.confidenceLevel}</span>
         </span>
       </div>
 
-      <h2 className="text-lg sm:text-xl font-sans font-bold text-white leading-snug">
+      <h2 className="text-lg sm:text-xl font-display font-extrabold text-text-primary leading-snug">
         {pub.title}
       </h2>
 
       <div className="text-xs text-text-secondary">
-        Authors: <span className="text-text-primary">{pub.authors.join(', ')}</span> | {pub.affiliation}
+        Authors: <span className="text-text-primary font-medium">{pub.authors.join(', ')}</span> | {pub.affiliation}
       </div>
 
       <div className="text-xs text-text-secondary flex items-center gap-1.5 font-mono">
-        <Globe className="w-3.5 h-3.5 text-text-secondary" />
+        <Globe className="w-3.5 h-3.5 text-brand-cobalt" />
         <span>Geographic Scope: {pub.geographicScope}</span>
       </div>
 
-      <div className="p-3.5 rounded-lg bg-surface-elevated border border-border-subtle space-y-2">
-        <h3 className="text-xs font-semibold text-text-secondary">
+      <div className="p-4 rounded-xl bg-surface-elevated border border-border-subtle space-y-2">
+        <h3 className="text-xs font-bold text-text-primary">
           Executive summary
         </h3>
         <p className="text-xs text-text-secondary leading-relaxed">
@@ -71,7 +71,7 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
       </div>
 
       <div className="space-y-1.5">
-        <h4 className="text-xs font-semibold text-text-secondary">
+        <h4 className="text-xs font-bold text-text-primary">
           Key empirical findings:
         </h4>
         <ul className="space-y-1 text-xs text-text-secondary list-disc list-inside">
@@ -81,7 +81,7 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
         </ul>
       </div>
 
-      <div className="pt-2 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           {pub.tags.map((tag) => (
             <span key={tag} className="text-[11px] text-text-secondary font-mono">
@@ -95,9 +95,9 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
             type="button"
             onClick={handleDownload}
             aria-label={`Download research brief for ${pub.title}`}
-            className="min-h-[44px] px-3.5 py-1.5 rounded bg-surface-elevated hover:bg-surface-hover border border-border-subtle text-text-primary text-xs font-medium flex items-center gap-1.5 transition-colors"
+            className="min-h-[44px] px-4 py-1.5 rounded-full bg-brand-emeraldSoft hover:bg-brand-emerald text-brand-emeraldDark dark:text-[#6EE7B7] hover:text-[#FFFDF8] border-2 border-ink shadow-ink-sm text-xs font-semibold flex items-center gap-1.5 transition-colors ftg-btn-press"
           >
-            <Download className="w-3.5 h-3.5 text-text-secondary" />
+            <Download className="w-3.5 h-3.5" />
             <span>Download Brief</span>
           </button>
 
@@ -105,10 +105,10 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication: p
             href={pub.doiOrReference}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] px-3 flex items-center gap-1.5 text-text-primary hover:underline text-xs font-medium"
+            className="min-h-[44px] px-3 flex items-center gap-1.5 text-brand-cobaltDeep dark:text-[#DCE6FF] hover:underline text-xs font-semibold"
           >
             <span>Inspect Publication Reference</span>
-            <ExternalLink className="w-3.5 h-3.5 text-text-secondary" />
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

@@ -9,6 +9,7 @@ import {
 } from '../../data';
 import { SeverityTier } from '../../types/geo';
 import { SelectedEntity } from './LocationInspector';
+import { useTheme } from '../../utils/ThemeContext';
 
 interface AtlasMapCanvasProps {
   showRivers: boolean;
@@ -37,8 +38,13 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
   zoomInTrigger,
   zoomOutTrigger,
 }) => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
+  const baseTileLayerRef = useRef<L.TileLayer | null>(null);
+  const refTileLayerRef = useRef<L.TileLayer | null>(null);
+  const fallbackTriggeredRef = useRef<boolean>(false);
 
   // Layer group refs
   const riversLayerRef = useRef<L.LayerGroup | null>(null);
@@ -54,8 +60,8 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
 
     try {
       const map = L.map(mapContainerRef.current, {
-        center: [25.80, 85.50],
-        zoom: 6,
+        center: [25.60, 84.80],
+        zoom: 5,
         minZoom: 4,
         maxZoom: 18,
         maxBounds: [
@@ -66,26 +72,35 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
         attributionControl: false,
       });
 
-      // Primary: Esri World Dark Gray Base (100% free public REST service, NO API key required, NO watermark)
-      // Fallback: OpenStreetMap with dark tile filter on tile error
-      const primaryTileUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+      try {
+        map.fitBounds(
+          [
+            [21.5, 77.2],
+            [30.5, 92.5],
+          ],
+          { padding: [36, 36] }
+        );
+      } catch {
+        // ignore in headless/test runtime
+      }
+
+      // Primary: Esri World Light/Dark Gray Base (100% free public REST service, NO API key required, NO watermark)
+      // Fallback: OpenStreetMap
+      const tileTheme = isDark ? 'World_Dark_Gray' : 'World_Light_Gray';
+      const primaryTileUrl = `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${tileTheme}_Base/MapServer/tile/{z}/{y}/{x}`;
       const fallbackTileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-      let fallbackTriggered = false;
+      fallbackTriggeredRef.current = false;
       const tileLayer = L.tileLayer(primaryTileUrl, {
         maxZoom: 16,
         attribution: '&copy; <a href="https://www.esri.com">Esri</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       });
 
       tileLayer.on('tileerror', () => {
-        if (!fallbackTriggered) {
-          fallbackTriggered = true;
+        if (!fallbackTriggeredRef.current) {
+          fallbackTriggeredRef.current = true;
           try {
             tileLayer.setUrl(fallbackTileUrl);
-            const container = tileLayer.getContainer();
-            if (container) {
-              container.classList.add('dark-tiles');
-            }
           } catch {
             // Guard against headless/test environments where DOM or setUrl might be limited
           }
@@ -93,13 +108,15 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       });
 
       tileLayer.addTo(map);
+      baseTileLayerRef.current = tileLayer;
 
-      // Esri World Dark Gray Reference overlay for geographic labels and boundaries
+      // Esri Reference overlay for geographic labels and boundaries
       try {
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-          maxZoom: 16,
-          opacity: 0.75,
-        }).addTo(map);
+        const refLayer = L.tileLayer(
+          `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${tileTheme}_Reference/MapServer/tile/{z}/{y}/{x}`,
+          { maxZoom: 16, opacity: 0.85 }
+        ).addTo(map);
+        refTileLayerRef.current = refLayer;
       } catch {
         // Guard against headless/test environments
       }
@@ -155,10 +172,22 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
         if (!matches) return;
       }
 
+      const riverColor = isDark
+        ? river.system === 'Brahmaputra'
+          ? '#34D399'
+          : river.system === 'Meghna'
+          ? '#A5B4FC'
+          : '#60A5FA'
+        : river.system === 'Brahmaputra'
+        ? '#0B7A58'
+        : river.system === 'Meghna'
+        ? '#162666'
+        : '#26419A';
+
       const polyline = L.polyline(river.coordinates, {
-        color: river.color,
+        color: riverColor,
         weight: river.width,
-        opacity: 0.85,
+        opacity: 0.9,
         lineJoin: 'round',
         lineCap: 'round',
       });
@@ -182,7 +211,7 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
 
       polyline.addTo(group);
     });
-  }, [showRivers, searchQuery, onSelectEntity]);
+  }, [showRivers, searchQuery, onSelectEntity, isDark]);
 
   // Update Hotspots Layer
   useEffect(() => {
@@ -213,17 +242,17 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
 
       const color = 
         hotspot.severity === 'Critical' 
-          ? '#D96A6A' 
+          ? '#C42230' 
           : hotspot.severity === 'High' 
-          ? '#E7AE55' 
-          : '#48B8D0';
+          ? '#C2590A' 
+          : '#26419A';
 
       const customIcon = L.divIcon({
         className: 'custom-leaflet-marker',
         html: `
           <div style="position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            <div class="animate-radar-pulse" style="position:absolute;width:28px;height:28px;border-radius:9999px;background-color:${color}44;border:1.5px solid ${color};"></div>
-            <div style="width:12px;height:12px;border-radius:9999px;background-color:${color};border:2px solid #0b0c0e;box-shadow:0 0 6px ${color};"></div>
+            <div class="animate-radar-pulse" style="position:absolute;width:28px;height:28px;border-radius:9999px;background-color:${color}33;border:1.5px solid ${color};"></div>
+            <div style="width:13px;height:13px;border-radius:9999px;background-color:${color};border:2px solid #111622;box-shadow:1px 1px 0 #111622;"></div>
           </div>
         `,
         iconSize: [28, 28],
@@ -268,16 +297,16 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
 
       const color = 
         facility.complianceStatus === 'Non-Compliant' 
-          ? '#D96A6A' 
+          ? '#C42230' 
           : facility.complianceStatus === 'Partially Compliant' 
-          ? '#64B88A' 
-          : '#E7AE55';
+          ? '#0B7A58' 
+          : '#C2590A';
 
       const customIcon = L.divIcon({
         className: 'custom-leaflet-marker',
         html: `
-          <div style="width:24px;height:24px;border-radius:4px;background:#101A28;border:1.5px solid ${color};color:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.5);cursor:pointer;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div style="width:24px;height:24px;border-radius:6px;background:#FFFDF8;border:2px solid #111622;color:${color};display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 #111622;cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
             </svg>
           </div>
@@ -323,12 +352,12 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       }
 
       const isExceeded = station.exceedanceMultiplier > 1;
-      const color = isExceeded ? '#D96A6A' : '#64B88A';
+      const color = isExceeded ? '#C42230' : '#0B7A58';
 
       const customIcon = L.divIcon({
         className: 'custom-leaflet-marker',
         html: `
-          <div style="width:22px;height:22px;border-radius:9999px;background:#101A28;border:1.5px solid ${color};color:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.5);cursor:pointer;">
+          <div style="width:22px;height:22px;border-radius:9999px;background:#FFFDF8;border:2px solid ${color};color:${color};display:flex;align-items:center;justify-content:center;box-shadow:1.5px 1.5px 0 #111622;cursor:pointer;">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
             </svg>
@@ -376,8 +405,8 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       const customIcon = L.divIcon({
         className: 'custom-leaflet-marker',
         html: `
-          <div style="width:24px;height:24px;border-radius:9999px;background:#101A28;border:1.5px solid #64B88A;color:#64B88A;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.5);cursor:pointer;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div style="width:24px;height:24px;border-radius:9999px;background:#DDF3EA;border:2px solid #0B7A58;color:#0B7A58;display:flex;align-items:center;justify-content:center;box-shadow:1.5px 1.5px 0 #111622;cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
             </svg>
@@ -402,11 +431,33 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
     });
   }, [showEcoZones, searchQuery, onSelectEntity]);
 
+  // Update Esri tile layers on Light/Dark mode change
+  useEffect(() => {
+    if (fallbackTriggeredRef.current) return;
+    const tileTheme = isDark ? 'World_Dark_Gray' : 'World_Light_Gray';
+    try {
+      baseTileLayerRef.current?.setUrl(
+        `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${tileTheme}_Base/MapServer/tile/{z}/{y}/{x}`
+      );
+      refTileLayerRef.current?.setUrl(
+        `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${tileTheme}_Reference/MapServer/tile/{z}/{y}/{x}`
+      );
+    } catch {
+      // ignore in headless/test runtime
+    }
+  }, [isDark]);
+
   // Handle Map Reset
   useEffect(() => {
     if (resetTrigger === 0 || !mapInstanceRef.current) return;
     try {
-      mapInstanceRef.current.setView([25.80, 85.50], 6);
+      mapInstanceRef.current.fitBounds(
+        [
+          [21.5, 77.2],
+          [30.5, 92.5],
+        ],
+        { padding: [36, 36] }
+      );
     } catch {
       // ignore in test
     }
@@ -433,7 +484,7 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
   }, [zoomOutTrigger]);
 
   return (
-    <div className="flex-1 w-full h-full relative overflow-hidden bg-base" data-lenis-prevent>
+    <div className="flex-1 w-full h-full relative overflow-hidden bg-[#E8EDF5] dark:bg-[#0B1020]" data-lenis-prevent>
       <div 
         ref={mapContainerRef} 
         data-testid="atlas-map-canvas"

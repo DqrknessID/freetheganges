@@ -56,7 +56,7 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-sans font-bold text-white leading-tight">
+          <h3 className="text-base sm:text-lg font-display font-bold text-text-primary leading-tight">
             {hotspot.name}
           </h3>
 
@@ -93,9 +93,9 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
                     {ind.value} {ind.unit}
                   </span>
                 </div>
-                <div className="flex justify-between text-xs text-text-secondary">
+                <div className="flex justify-between gap-2 text-xs text-text-secondary">
                   <span>Standard: <span className="font-mono">{ind.standard} {ind.unit}</span> ({ind.standardSource})</span>
-                  <span className={ind.exceeded ? 'text-accent-red font-semibold' : 'text-accent-green font-semibold'}>
+                  <span className={`shrink-0 ${ind.exceeded ? 'text-accent-red font-semibold' : 'text-accent-green font-semibold'}`}>
                     {ind.exceeded ? 'Exceeded' : 'Compliant'}
                   </span>
                 </div>
@@ -148,7 +148,7 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-sans font-bold text-white leading-tight">
+          <h3 className="text-base sm:text-lg font-display font-bold text-text-primary leading-tight">
             {fac.name}
           </h3>
 
@@ -213,7 +213,7 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-sans font-bold text-white leading-tight">
+          <h3 className="text-base sm:text-lg font-display font-bold text-text-primary leading-tight">
             {station.stationName}
           </h3>
 
@@ -272,7 +272,7 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-sans font-bold text-white leading-tight">
+          <h3 className="text-base sm:text-lg font-display font-bold text-text-primary leading-tight">
             {zone.name}
           </h3>
 
@@ -372,15 +372,15 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
     <aside
       data-lenis-prevent
       style={{ touchAction: 'pan-y' }}
-      className="w-full lg:w-96 h-full bg-surface border-l border-border-subtle flex flex-col shrink-0 overflow-y-auto p-5 space-y-5"
+      className="w-full lg:w-96 h-full bg-surface border-l-2 border-ink flex flex-col shrink-0 overflow-y-auto p-5 space-y-5"
     >
       {onClose && (
-        <div className="flex items-center justify-between lg:hidden pb-3 border-b border-border-subtle">
-          <span className="text-xs font-semibold text-white">Location Dossier</span>
+        <div className="flex items-center justify-between lg:hidden pb-3 border-b-2 border-ink">
+          <span className="text-xs font-semibold text-text-primary">Location Dossier</span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-3 py-1.5 rounded bg-surface-elevated border border-border-subtle text-text-secondary hover:text-text-primary text-xs flex items-center gap-1.5"
+            className="min-h-[44px] px-3 py-1.5 rounded-full bg-surface-elevated border-2 border-ink text-text-primary hover:bg-surface-hover text-xs font-semibold flex items-center gap-1.5"
             aria-label="Back to Map"
           >
             <X className="w-4 h-4" />

@@ -103,21 +103,21 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
   return (
     <div className="space-y-6">
       {/* Interactive Control Strip: Location Pickers and Standard Overlay */}
-      <div className="bg-surface border border-border-subtle rounded-xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="bg-surface border-2 border-ink rounded-2xl shadow-ink p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Primary Station */}
         <div className="space-y-1.5">
           <label
             htmlFor="primary-station-select"
             className="text-xs font-semibold text-text-secondary flex items-center gap-1.5"
           >
-            <MapPin className="w-3.5 h-3.5 text-text-secondary" />
+            <MapPin className="w-3.5 h-3.5 text-brand-cobalt" />
             Primary Location (Series A)
           </label>
           <select
             id="primary-station-select"
             value={primaryStation}
             onChange={(e) => onSelectPrimary(e.target.value)}
-            className="w-full h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+            className="w-full h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
           >
             {monitoringStations.map((station) => (
               <option key={`prim_${station.id}`} value={station.selectValue}>
@@ -133,14 +133,14 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
             htmlFor="secondary-station-select"
             className="text-xs font-semibold text-text-secondary flex items-center gap-1.5"
           >
-            <ArrowRightLeft className="w-3.5 h-3.5 text-text-secondary" />
+            <ArrowRightLeft className="w-3.5 h-3.5 text-brand-emerald" />
             Comparison Location (Series B)
           </label>
           <select
             id="secondary-station-select"
             value={secondaryStation}
             onChange={(e) => onSelectSecondary(e.target.value)}
-            className="w-full h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+            className="w-full h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
           >
             {monitoringStations.map((station) => (
               <option key={`sec_${station.id}`} value={station.selectValue}>
@@ -153,7 +153,7 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
         {/* Standard Threshold Selector */}
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
-            <ShieldAlert className="w-3.5 h-3.5 text-text-secondary" />
+            <ShieldAlert className="w-3.5 h-3.5 text-brand-crimson" />
             Statutory Threshold Standard
           </label>
           <div className="grid grid-cols-3 gap-2">
@@ -162,10 +162,10 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
                 key={std}
                 type="button"
                 onClick={() => onSelectStandard(std)}
-                className={`min-h-[44px] rounded-lg text-xs font-medium border transition-colors ${
+                className={`min-h-[44px] rounded-xl text-xs transition-colors ${
                   selectedStandard === std
-                    ? 'bg-surface-elevated border-border-strong text-accent-amber font-bold shadow-sm'
-                    : 'bg-base border-border-subtle text-text-secondary hover:text-text-primary'
+                    ? 'bg-[#FEF3C7] dark:bg-[#3A280A] border-2 border-ink dark:border-[#F59E0B]/70 text-accent-amber font-bold shadow-ink-sm'
+                    : 'bg-base border border-border-subtle text-text-secondary font-medium hover:text-text-primary hover:border-ink'
                 }`}
               >
                 {std}
@@ -176,13 +176,13 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
       </div>
 
       {/* Selected Parameter Header Card */}
-      <div className="bg-surface border border-border-subtle rounded-xl p-4 sm:p-6 space-y-4">
+      <div className="bg-surface border-2 border-ink rounded-2xl shadow-ink p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
           <div>
             <span className="text-xs font-semibold text-text-secondary">
               Selected Parameter Evaluation
             </span>
-            <h2 className="text-xl sm:text-2xl font-sans font-bold text-white">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-text-primary">
               {currentParam.name}
             </h2>
             <p className="text-xs text-text-secondary mt-1">
@@ -195,15 +195,15 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
 
           <div className="flex items-center gap-3">
             <div
-              className={`p-3 rounded-lg border text-right ${
+              className={`p-3 rounded-xl border-2 text-right ${
                 primaryEval.status === 'Critical' || secondaryEval.status === 'Critical'
-                  ? 'bg-accent-red/10 border-accent-red/30'
+                  ? 'bg-brand-crimsonSoft border-brand-crimson'
                   : primaryEval.status === 'Warning' || secondaryEval.status === 'Warning'
-                  ? 'bg-accent-amber/10 border-accent-amber/30'
-                  : 'bg-accent-green/10 border-accent-green/30'
+                  ? 'bg-[#FEF3C7] dark:bg-[#3A280A] border-[#D97706] dark:border-[#F59E0B]/60'
+                  : 'bg-brand-emeraldSoft border-brand-emerald'
               }`}
             >
-              <span className="text-[10px] font-mono text-text-secondary uppercase block">
+              <span className="text-[10px] font-mono text-text-secondary uppercase block font-semibold">
                 Exceedance Multiplier
               </span>
               <span
@@ -228,40 +228,50 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
         {/* Comparative Summary Metrics: Paired Station Cards Block */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Primary Station Card */}
-          <div className="p-4 rounded-lg bg-surface-elevated border border-border-subtle space-y-2">
+          <div className="p-4 rounded-xl bg-surface-elevated border-2 border-border-subtle space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
-              <span className="text-text-secondary truncate max-w-[180px]">{primaryStation}</span>
+              <span className="text-text-secondary truncate max-w-[180px] font-medium">{primaryStation}</span>
               {getPrimaryStatusBadge()}
             </div>
-            <div className="text-2xl font-bold font-mono text-text-primary">
+            <div className="text-2xl font-extrabold font-mono text-text-primary">
               {primaryValue} <span className="text-xs text-text-secondary font-normal">{currentParam.unit}</span>
             </div>
             <p className="text-[11px] text-text-secondary leading-relaxed">
-              {primaryMeta?.provider || 'CPCB'} in-situ monitoring station with high confidence calibration. Observed telemetry from CPCB.
+              {primaryMeta?.provider
+                ? primaryMeta.provider.toLowerCase().includes('station')
+                  ? primaryMeta.provider
+                  : `${primaryMeta.provider} in-situ monitoring station`
+                : 'CPCB in-situ monitoring station'}{' '}
+              with high confidence calibration. Observed telemetry from CPCB.
             </p>
           </div>
 
           {/* Secondary Station Card */}
-          <div className="p-4 rounded-lg bg-surface-elevated border border-border-subtle space-y-2">
+          <div className="p-4 rounded-xl bg-surface-elevated border-2 border-border-subtle space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
-              <span className="text-text-secondary truncate max-w-[180px]">{secondaryStation}</span>
+              <span className="text-text-secondary truncate max-w-[180px] font-medium">{secondaryStation}</span>
               {getSecondaryStatusBadge()}
             </div>
-            <div className="text-2xl font-bold font-mono text-text-primary">
+            <div className="text-2xl font-extrabold font-mono text-text-primary">
               {secondaryValue} <span className="text-xs text-text-secondary font-normal">{currentParam.unit}</span>
             </div>
             <p className="text-[11px] text-text-secondary leading-relaxed">
-              {secondaryMeta?.provider || 'DoE Bangladesh'} real-time laboratory reporting station. Observed telemetry from DoE Bangladesh.
+              {secondaryMeta?.provider
+                ? secondaryMeta.provider.toLowerCase().includes('station')
+                  ? secondaryMeta.provider
+                  : `${secondaryMeta.provider} real-time laboratory reporting station`
+                : 'DoE Bangladesh real-time laboratory reporting station'}
+              . Observed telemetry from DoE Bangladesh.
             </p>
           </div>
         </div>
 
         {/* Elevated Transboundary Variance Banner Block */}
-        <div className="p-4 sm:p-5 rounded-lg bg-surface-elevated border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-xl bg-brand-cobaltSoft border-2 border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono">
-              <span className="text-text-secondary font-medium">Transboundary Variance</span>
-              <span className="text-text-secondary font-medium px-1.5 py-0.5 rounded bg-surface border border-border-subtle text-[10px]">
+              <span className="text-text-primary font-bold">Transboundary Variance</span>
+              <span className="text-text-primary font-semibold px-2 py-0.5 rounded-full bg-surface border border-ink text-[10px]">
                 Delta (A - B)
               </span>
             </div>
@@ -270,11 +280,11 @@ export const MultiLocationComparison: React.FC<MultiLocationComparisonProps> = (
             </p>
           </div>
 
-          <div className="text-2xl sm:text-3xl font-bold font-mono text-text-primary flex items-center gap-2 shrink-0">
+          <div className="text-2xl sm:text-3xl font-extrabold font-mono text-text-primary flex items-center gap-2 shrink-0">
             {deltaResult.delta !== null && deltaResult.delta > 0 ? (
-              <ArrowUpRight className="w-6 h-6 text-text-secondary" />
+              <ArrowUpRight className="w-6 h-6 text-brand-cobalt" />
             ) : deltaResult.delta !== null && deltaResult.delta < 0 ? (
-              <ArrowDownRight className="w-6 h-6 text-emerald-400" />
+              <ArrowDownRight className="w-6 h-6 text-brand-emerald" />
             ) : null}
             <span>{deltaResult.displayDelta}</span>
             <span className="text-xs text-text-secondary font-normal font-sans">{currentParam.unit}</span>

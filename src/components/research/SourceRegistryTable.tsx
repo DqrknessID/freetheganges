@@ -43,10 +43,10 @@ export const SourceRegistryTable: React.FC<SourceRegistryTableProps> = ({ source
 
   return (
     <div className="space-y-6">
-      <div className="bg-surface border border-border-subtle rounded-xl p-6 space-y-5">
+      <div className="bg-surface border-2 border-ink rounded-2xl shadow-ink p-6 space-y-5">
         <div>
-          <h2 className="font-sans text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <Database className="w-5 h-5 text-text-secondary" />
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-text-primary flex items-center gap-2">
+            <Database className="w-5 h-5 text-brand-cobalt" />
             Comprehensive Environmental Dataset Registry
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary mt-1 leading-relaxed">
@@ -67,19 +67,19 @@ export const SourceRegistryTable: React.FC<SourceRegistryTableProps> = ({ source
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search datasets, providers, parameters..."
-              className="w-full h-11 pl-9 pr-3 bg-base border border-border-subtle rounded-lg text-xs sm:text-sm text-text-primary placeholder:text-text-secondary focus:border-border-strong focus:outline-none"
+              className="w-full h-11 pl-9 pr-3 bg-base border-2 border-border-subtle rounded-xl text-xs sm:text-sm text-text-primary placeholder:text-text-muted focus:border-ink focus:outline-none"
             />
           </div>
 
           {/* Provider and Provenance Filter Selectors */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5 text-xs text-text-secondary">
-              <Filter className="w-3.5 h-3.5 text-text-secondary" />
+              <Filter className="w-3.5 h-3.5 text-brand-cobalt" />
               <span>Provider:</span>
               <select
                 value={selectedProvider}
                 onChange={(e) => setSelectedProvider(e.target.value)}
-                className="h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+                className="h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
                 aria-label="Filter by provider"
               >
                 {providers.map((p) => (
@@ -93,7 +93,7 @@ export const SourceRegistryTable: React.FC<SourceRegistryTableProps> = ({ source
               <select
                 value={selectedProvenance}
                 onChange={(e) => setSelectedProvenance(e.target.value)}
-                className="h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+                className="h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
                 aria-label="Filter by provenance"
               >
                 {provenanceOptions.map((opt) => (
@@ -109,7 +109,7 @@ export const SourceRegistryTable: React.FC<SourceRegistryTableProps> = ({ source
               <select
                 value={selectedTier}
                 onChange={(e) => setSelectedTier(e.target.value)}
-                className="h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+                className="h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
                 aria-label="Filter by tier"
               >
                 {tiers.map((t) => (
@@ -123,9 +123,9 @@ export const SourceRegistryTable: React.FC<SourceRegistryTableProps> = ({ source
         </div>
 
         {/* Sources Data Table */}
-        <div className="overflow-x-auto border border-border-subtle rounded-lg">
+        <div className="overflow-x-auto border-2 border-ink rounded-xl">
           <table className="w-full text-left text-xs">
-            <thead className="bg-surface-elevated text-text-primary border-b border-border-subtle">
+            <thead className="bg-brand-cobaltSoft text-text-primary border-b-2 border-ink">
               <tr>
                 <th className="p-3">Dataset Name & Provider</th>
                 <th className="p-3">Provenance Tier</th>

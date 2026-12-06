@@ -37,10 +37,10 @@ export const ResearchReportsView: React.FC = () => {
       
       {/* Page Header */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <FileText className="w-5 h-5 text-text-secondary" />
-          <h1 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-            Research Publications & Transparent Source Registry
+        <div className="flex items-center gap-2.5">
+          <FileText className="w-6 h-6 text-brand-emerald" />
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary leading-tight">
+            Research Publications &amp; Transparent Source Registry
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-text-secondary leading-relaxed max-w-4xl">
@@ -50,27 +50,27 @@ export const ResearchReportsView: React.FC = () => {
       </div>
 
       {/* Primary Section Switcher */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-3 border-b border-border-subtle pb-4">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 border-b-2 border-ink pb-4">
         <button
           type="button"
           onClick={() => setActiveTab('publications')}
-          className={`min-h-[44px] px-5 py-2 rounded-lg text-xs font-medium flex items-center gap-2 transition-all ${
+          className={`min-h-[44px] px-5 py-2 rounded-full text-xs flex items-center gap-2 transition-all ftg-btn-press ${
             activeTab === 'publications'
-              ? 'bg-text-primary text-base font-semibold shadow-sm'
-              : 'bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-elevated border border-border-subtle'
+              ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink font-semibold shadow-ink-sm'
+              : 'bg-surface text-text-secondary font-medium hover:text-text-primary hover:bg-surface-elevated border-2 border-border-subtle'
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>Research & Reports ({publicationsData.length})</span>
+          <span>Research &amp; Reports ({publicationsData.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('sources')}
-          className={`min-h-[44px] px-5 py-2 rounded-lg text-xs font-medium flex items-center gap-2 transition-all ${
+          className={`min-h-[44px] px-5 py-2 rounded-full text-xs flex items-center gap-2 transition-all ftg-btn-press ${
             activeTab === 'sources'
-              ? 'bg-text-primary text-base font-semibold shadow-sm'
-              : 'bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-elevated border border-border-subtle'
+              ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink font-semibold shadow-ink-sm'
+              : 'bg-surface text-text-secondary font-medium hover:text-text-primary hover:bg-surface-elevated border-2 border-border-subtle'
           }`}
         >
           <Database className="w-4 h-4" />
@@ -92,20 +92,20 @@ export const ResearchReportsView: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search publications, executive summaries, tags..."
-                className="w-full h-11 pl-9 pr-3 bg-base border border-border-subtle rounded-lg text-xs sm:text-sm text-text-primary placeholder:text-text-secondary focus:border-border-strong focus:outline-none"
+                className="w-full h-11 pl-9 pr-3 bg-surface border-2 border-border-subtle rounded-xl text-xs sm:text-sm text-text-primary placeholder:text-text-muted focus:border-ink focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+            <div className="flex items-center gap-2 overflow-x-auto py-2 px-1.5 -mx-1.5">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs font-medium border whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
                     selectedCategory === cat
-                      ? 'bg-surface-elevated text-text-primary border-border-strong font-semibold shadow-sm'
-                      : 'bg-surface text-text-secondary border-border-subtle hover:text-text-primary'
+                      ? 'bg-brand-cobalt text-[#FFFDF8] border-2 border-ink font-semibold shadow-ink-sm'
+                      : 'bg-surface text-text-secondary font-medium border border-border-subtle hover:text-text-primary hover:border-ink'
                   }`}
                 >
                   {cat}
@@ -115,9 +115,9 @@ export const ResearchReportsView: React.FC = () => {
           </div>
 
           {/* Publications Cards Grid */}
-          <div ref={listRef} className="space-y-4">
+          <div ref={listRef} className="space-y-5">
             {filteredPublications.length === 0 ? (
-              <div className="bg-surface border border-border-subtle rounded-xl p-8 text-center text-text-secondary text-sm">
+              <div className="bg-surface border-2 border-ink rounded-2xl shadow-ink p-8 text-center text-text-secondary text-sm">
                 No publications found matching your search criteria. Try a different query or select All categories.
               </div>
             ) : (

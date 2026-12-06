@@ -78,10 +78,10 @@ export const IndicatorsView: React.FC = () => {
     <div className="py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-14 sm:space-y-18">
       {/* Title & Introduction */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Activity className="w-5 h-5 text-text-secondary" />
-          <h1 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-            Scientific Environmental Indicators & Time Series Analysis
+        <div className="flex items-center gap-2.5">
+          <Activity className="w-6 h-6 text-brand-emerald" />
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary leading-tight">
+            Scientific Environmental Indicators &amp; Time Series Analysis
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-text-secondary leading-relaxed max-w-4xl">
@@ -109,10 +109,10 @@ export const IndicatorsView: React.FC = () => {
               key={param.id}
               type="button"
               onClick={() => setSelectedParam(param.id)}
-              className={`min-h-[44px] px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-border-strong ${
+              className={`min-h-[44px] px-4 py-1.5 rounded-full text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-brand-cobalt ${
                 selectedParam === param.id
-                  ? 'bg-surface-elevated text-text-primary border border-border-strong font-bold shadow-sm'
-                  : 'bg-surface text-text-secondary border border-border-subtle hover:text-text-primary hover:border-border-strong'
+                  ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink font-bold shadow-ink-sm'
+                  : 'bg-surface text-text-secondary font-medium border border-border-subtle hover:text-text-primary hover:border-ink'
               }`}
             >
               {param.name} ({param.unit})

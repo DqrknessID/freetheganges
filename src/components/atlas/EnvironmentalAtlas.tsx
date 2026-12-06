@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Map, Layers, FileText } from 'lucide-react';
+import { Map, Layers, FileText } from 'lucide-react';
 import { SeverityTier } from '../../types';
 import { hotspotsData } from '../../data';
 import { LayerFilterPanel } from './LayerFilterPanel';
@@ -68,22 +68,29 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
       }`}
     >
       {/* Top Atlas Sub-bar */}
-      <div className="h-12 bg-surface border-b border-border-subtle px-4 flex items-center justify-between text-xs text-text-secondary shrink-0 z-20">
+      <div className="h-12 bg-surface border-b-2 border-ink px-4 flex items-center justify-between text-xs text-text-secondary shrink-0 z-20">
         <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 font-medium text-text-primary">
-            <Compass className="w-4 h-4 text-text-secondary" />
-            <span className="font-sans text-sm tracking-normal text-text-primary">GBM Basin GIS Atlas</span>
+          <span className="flex items-center gap-2 font-bold text-text-primary">
+            <img
+              src="/logo.png"
+              alt=""
+              aria-hidden="true"
+              width={24}
+              height={24}
+              className="w-6 h-6 object-contain shrink-0"
+            />
+            <span className="font-display text-sm tracking-tight text-text-primary">GBM Basin GIS Atlas</span>
           </span>
-          <span className="hidden md:inline text-border-strong">|</span>
+          <span className="hidden md:inline text-border-subtle">|</span>
           <span className="hidden md:inline text-text-secondary">
-            Coordinates: <span className="font-mono text-text-primary">20°N to 32°N, 73°E to 98°E</span>
+            Coordinates: <span className="font-mono text-text-primary font-medium">20°N to 32°N, 73°E to 98°E</span>
           </span>
         </div>
 
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5 text-text-secondary">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="hidden sm:inline text-text-secondary">15 Rivers / 11 Hotspots / 16 Stations Active</span>
+            <span className="w-2 h-2 rounded-full bg-brand-emerald border border-ink" />
+            <span className="hidden sm:inline text-text-secondary font-medium">15 Rivers / 11 Hotspots / 16 Stations Active</span>
           </span>
           <div className="text-text-secondary hidden lg:block font-mono text-[11px]">
             CRS: EPSG:4326 (WGS 84)
@@ -92,14 +99,14 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
       </div>
 
       {/* Mobile Atlas Segmented Control Dock (visible on < lg) */}
-      <div className="lg:hidden flex items-center justify-around bg-surface border-b border-border-subtle p-1.5 shrink-0 z-30 gap-1.5">
+      <div className="lg:hidden flex items-center justify-around bg-surface border-b-2 border-ink p-1.5 shrink-0 z-30 gap-1.5">
         <button
           type="button"
           onClick={() => setMobileTab('map')}
-          className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
+          className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
             mobileTab === 'map'
-              ? 'bg-surface-elevated text-text-primary border border-border-strong shadow-sm'
-              : 'text-text-secondary hover:text-white bg-surface-elevated/40'
+              ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm'
+              : 'text-text-secondary hover:text-text-primary bg-surface-elevated/60'
           }`}
           aria-label="View Map Canvas"
         >
@@ -109,10 +116,10 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         <button
           type="button"
           onClick={() => setMobileTab('layers')}
-          className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
+          className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
             mobileTab === 'layers'
-              ? 'bg-surface-elevated text-text-primary border border-border-strong shadow-sm'
-              : 'text-text-secondary hover:text-white bg-surface-elevated/40'
+              ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm'
+              : 'text-text-secondary hover:text-text-primary bg-surface-elevated/60'
           }`}
           aria-label="View Layers and Filters"
         >
@@ -122,10 +129,10 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         <button
           type="button"
           onClick={() => setMobileTab('inspector')}
-          className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
+          className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
             mobileTab === 'inspector'
-              ? 'bg-surface-elevated text-text-primary border border-border-strong shadow-sm'
-              : 'text-text-secondary hover:text-white bg-surface-elevated/40'
+              ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm'
+              : 'text-text-secondary hover:text-text-primary bg-surface-elevated/60'
           }`}
           aria-label="View Location Dossier"
         >
@@ -164,7 +171,7 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         </div>
 
         {/* Center Map Canvas Area (Fluid Flex-1, always full width on mobile/tablet) */}
-        <main className="flex-1 bg-base relative flex flex-col justify-between overflow-hidden w-full h-full">
+        <div role="region" aria-label="Environmental Atlas Map Canvas" className="flex-1 bg-base relative flex flex-col justify-between overflow-hidden w-full h-full">
           {/* Map Controls Floating Overlay */}
           <MapControls
             onZoomIn={handleZoomIn}
@@ -193,7 +200,7 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
             zoomInTrigger={zoomInTrigger}
             zoomOutTrigger={zoomOutTrigger}
           />
-        </main>
+        </div>
 
         {/* Right Inspector Dossier Panel */}
         <div

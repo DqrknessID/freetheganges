@@ -6,54 +6,149 @@
 @tailwind utilities;
 
 :root {
-  --color-bg-base: #0b0c0e;
-  --color-bg-surface: #0e111b;
-  --color-bg-surface-elevated: #0d172b;
-  --color-bg-surface-hover: #12244f;
-  --color-border-subtle: #182234;
-  --color-border-strong: #233354;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #CBD5E1;
-  --color-text-muted: #CBD5E1;
-  --color-accent-cyan: #38BDF8;
-  --color-accent-green: #4ADE80;
-  --color-accent-amber: #FBBF24;
-  --color-accent-red: #F87171;
+  --color-bg-base: 244 240 230;
+  --color-bg-surface: 255 253 248;
+  --color-bg-surface-elevated: 234 228 213;
+  --color-bg-surface-hover: 223 215 195;
+  --color-ink: 17 22 34;
+  --color-border-subtle: 207 198 178;
+  --color-border-strong: 17 22 34;
+  --color-text-primary: 17 22 34;
+  --color-text-secondary: 58 67 86;
+  --color-text-muted: 87 96 117;
+  --color-brand-emerald: 11 122 88;
+  --color-brand-emerald-dark: 8 94 67;
+  --color-brand-emerald-soft: 221 243 234;
+  --color-brand-cobalt: 38 65 154;
+  --color-brand-cobalt-deep: 22 38 102;
+  --color-brand-cobalt-soft: 228 235 250;
+  --color-brand-crimson: 196 34 48;
+  --color-brand-crimson-dark: 158 26 37;
+  --color-brand-crimson-soft: 253 232 234;
+  --color-accent-cyan: 31 59 148;
+  --color-accent-green: 11 122 88;
+  --color-accent-amber: 154 67 6;
+  --color-accent-red: 196 34 48;
+  --shadow-ink-color: #111622;
+  --shadow-cobalt-color: #26419A;
+  --shadow-emerald-color: #0B7A58;
+}
+
+.dark {
+  --color-bg-base: 11 16 32;
+  --color-bg-surface: 19 27 49;
+  --color-bg-surface-elevated: 27 38 68;
+  --color-bg-surface-hover: 37 52 92;
+  --color-ink: 110 135 196;
+  --color-border-subtle: 46 62 106;
+  --color-border-strong: 110 135 196;
+  --color-text-primary: 246 243 235;
+  --color-text-secondary: 198 209 234;
+  --color-text-muted: 150 166 203;
+  --color-brand-emerald: 16 150 109;
+  --color-brand-emerald-dark: 7 78 56;
+  --color-brand-emerald-soft: 14 53 43;
+  --color-brand-cobalt: 36 62 148;
+  --color-brand-cobalt-deep: 15 26 70;
+  --color-brand-cobalt-soft: 27 42 87;
+  --color-brand-crimson: 220 47 62;
+  --color-brand-crimson-dark: 255 138 147;
+  --color-brand-crimson-soft: 59 21 30;
+  --color-accent-cyan: 125 180 255;
+  --color-accent-green: 74 222 128;
+  --color-accent-amber: 251 191 36;
+  --color-accent-red: 248 113 113;
+  --shadow-ink-color: #050811;
+  --shadow-cobalt-color: #3B62DB;
+  --shadow-emerald-color: #10B981;
 }
 
 body {
-  background-color: #0b0c0e;
-  color: #FFFFFF;
+  background-color: rgb(var(--color-bg-base));
+  color: rgb(var(--color-text-primary));
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-/* Custom dark scrollbars */
+/* Custom archival / midnight scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0c0e;
+  background: rgb(var(--color-bg-surface-elevated));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #182234;
-  border-radius: 3px;
+  background: rgb(var(--color-brand-cobalt));
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #233354;
+  background: rgb(var(--color-ink));
+}
+
+/* Sticker rim for dark mode so the black-ink circular FTG logo stays razor-sharp */
+.dark img[src="/logo.png"] {
+  background: rgba(255, 253, 248, 0.94);
+  border-radius: 9999px;
+  padding: 2px;
+}
+
+/* Reusable logo-inspired tactile utilities */
+.ftg-card {
+  border: 2px solid rgb(var(--color-ink));
+  box-shadow: 4px 4px 0px var(--shadow-ink-color);
+  background-color: rgb(var(--color-bg-surface));
+}
+
+.ftg-btn-press {
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.ftg-btn-press:hover {
+  transform: translate(-1px, -1px);
+}
+
+.ftg-btn-press:active {
+  transform: translate(1px, 1px);
 }
 
 /* Clean map and chart container styles */
 .leaflet-container {
-  background-color: #0b0c0e !important;
+  background-color: #E8EDF5 !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   height: 100%;
   width: 100%;
   z-index: 10;
+}
+
+.dark .leaflet-container {
+  background-color: #0B1020 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: rgb(var(--color-bg-surface)) !important;
+  color: rgb(var(--color-text-primary)) !important;
+  border: 2px solid rgb(var(--color-ink)) !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0px var(--shadow-ink-color) !important;
+}
+
+.leaflet-popup-tip {
+  background-color: rgb(var(--color-bg-surface)) !important;
+  border-right: 2px solid rgb(var(--color-ink)) !important;
+  border-bottom: 2px solid rgb(var(--color-ink)) !important;
+}
+
+.leaflet-tooltip {
+  background-color: rgb(var(--color-bg-surface)) !important;
+  color: rgb(var(--color-text-primary)) !important;
+  border: 2px solid rgb(var(--color-ink)) !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0px var(--shadow-ink-color) !important;
 }
 
 /* Custom marker styling */
@@ -66,15 +161,15 @@ body {
 @keyframes radar-pulse {
   0% {
     transform: scale(0.9);
-    opacity: 0.8;
+    opacity: 0.85;
   }
   50% {
     transform: scale(1.4);
-    opacity: 0.2;
+    opacity: 0.25;
   }
   100% {
     transform: scale(0.9);
-    opacity: 0.8;
+    opacity: 0.85;
   }
 }
 
@@ -85,10 +180,9 @@ body {
 
 /* Accessible focus outline */
 :focus-visible {
-  outline: 2px solid #38BDF8;
+  outline: 2px solid rgb(var(--color-accent-cyan));
   outline-offset: 2px;
 }
-
 
 /* Ensure text-base and typography classes never override text color */
 .text-base {
@@ -96,7 +190,7 @@ body {
   line-height: 1.5rem !important;
 }
 
-/* Dark tile filter: applies to all Leaflet map tiles for dark intelligence aesthetic */
+/* Subtle archival cartography contrast enhancement for fallback OSM tiles */
 .dark-tiles {
-  filter: invert(1) hue-rotate(180deg) brightness(0.75) contrast(1.1) saturate(0.6) !important;
+  filter: saturate(0.95) contrast(1.03) !important;
 }

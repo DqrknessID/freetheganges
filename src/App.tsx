@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initSmoothScroll, scrollToTop, stopLenis, startLenis } from './utils/smoothScroll';
+import { ThemeProvider } from './utils/ThemeContext';
 import { ActiveView } from './types';
 import { AlertTicker } from './components/layout/AlertTicker';
 import { Header } from './components/layout/Header';
@@ -82,40 +83,42 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base text-text-primary flex flex-col font-sans selection:bg-surface-elevated selection:text-white">
-      {/* Telemetry alert channel: accessible for assistive tools and telemetry subscriptions */}
-      <div className="sr-only">
-        <AlertTicker onSelectAlert={handleSelectAlert} />
-      </div>
+    <ThemeProvider>
+      <div className="min-h-screen bg-base text-text-primary flex flex-col font-sans selection:bg-brand-emerald/20 selection:text-text-primary transition-colors duration-200">
+        {/* Telemetry alert channel: accessible for assistive tools and telemetry subscriptions */}
+        <div className="sr-only">
+          <AlertTicker onSelectAlert={handleSelectAlert} />
+        </div>
 
-      {/* 1. Institutional Header */}
-      <Header
-        activeView={activeView}
-        onNavigate={setActiveView}
-        onOpenMethodology={() => setIsMethodologyOpen(true)}
-        searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
-      />
-
-      {/* 3. Main View Stage */}
-      <main className="flex-1">
-        {renderActiveView()}
-      </main>
-
-      {/* 4. Institutional Watchdog Footer (rendered unless full-bleed map mode) */}
-      {activeView !== 'atlas' && (
-        <Footer
+        {/* 1. Institutional Header */}
+        <Header
+          activeView={activeView}
           onNavigate={setActiveView}
           onOpenMethodology={() => setIsMethodologyOpen(true)}
+          searchQuery={searchQuery}
+          onSearchChange={handleSearchChange}
         />
-      )}
 
-      {/* 5. Scientific Methodology Modal */}
-      <MethodologyModal
-        isOpen={isMethodologyOpen}
-        onClose={() => setIsMethodologyOpen(false)}
-      />
-    </div>
+        {/* 3. Main View Stage */}
+        <main className="flex-1">
+          {renderActiveView()}
+        </main>
+
+        {/* 4. Institutional Watchdog Footer (rendered unless full-bleed map mode) */}
+        {activeView !== 'atlas' && (
+          <Footer
+            onNavigate={setActiveView}
+            onOpenMethodology={() => setIsMethodologyOpen(true)}
+          />
+        )}
+
+        {/* 5. Scientific Methodology Modal */}
+        <MethodologyModal
+          isOpen={isMethodologyOpen}
+          onClose={() => setIsMethodologyOpen(false)}
+        />
+      </div>
+    </ThemeProvider>
   );
 };
 

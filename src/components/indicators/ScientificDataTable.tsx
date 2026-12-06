@@ -108,20 +108,20 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
     switch (status) {
       case 'Critical':
         return (
-          <span className="px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-accent-red/15 text-accent-red border border-accent-red/30">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-brand-crimsonSoft text-brand-crimsonDark border border-brand-crimson/40">
             Critical
           </span>
         );
       case 'Warning':
         return (
-          <span className="px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-accent-amber/15 text-accent-amber border border-accent-amber/30">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-[#FEF3C7] dark:bg-[#3A280A] text-[#9A4306] dark:text-[#FBBF24] border border-[#D97706]/40 dark:border-[#F59E0B]/50">
             Warning
           </span>
         );
       case 'Compliant':
       default:
         return (
-          <span className="px-2.5 py-1 rounded text-[11px] font-mono font-medium bg-accent-green/15 text-accent-green border border-accent-green/30">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-brand-emeraldSoft text-brand-emeraldDark dark:text-[#6EE7B7] border border-brand-emerald/40">
             Compliant
           </span>
         );
@@ -132,21 +132,21 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
     switch (provenance) {
       case 'IN_SITU_OBSERVED':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-elevated text-text-secondary border border-border-subtle">
-            <Radio className="w-3 h-3 text-text-secondary" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-brand-emeraldSoft text-brand-emeraldDark dark:text-[#6EE7B7] border border-brand-emerald/40 font-semibold">
+            <Radio className="w-3 h-3" />
             In-Situ Observed
           </span>
         );
       case 'SATELLITE_DERIVED':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-elevated text-text-secondary border border-border-subtle">
-            <Satellite className="w-3 h-3 text-text-secondary" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-brand-cobaltSoft text-brand-cobaltDeep dark:text-[#DCE6FF] border border-brand-cobalt/40 font-semibold">
+            <Satellite className="w-3 h-3" />
             Satellite Derived
           </span>
         );
       case 'MODELED_SIMULATION':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-elevated text-text-secondary border border-border-subtle">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-elevated text-text-primary border border-border-subtle">
             <Cpu className="w-3 h-3 text-text-secondary" />
             Modeled
           </span>
@@ -162,13 +162,13 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
   };
 
   return (
-    <div className="bg-surface border border-border-subtle rounded-xl p-4 sm:p-6 space-y-4">
+    <div className="bg-surface border-2 border-ink rounded-2xl shadow-ink p-4 sm:p-6 space-y-4">
       {/* Table Header and Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <TableIcon className="w-4 h-4 text-text-secondary" />
-            <h3 className="text-base sm:text-lg font-sans font-bold text-white">
+            <TableIcon className="w-4 h-4 text-brand-cobalt" />
+            <h3 className="text-base sm:text-lg font-display font-extrabold text-text-primary">
               Scientific Telemetry Records and Observations
             </h3>
           </div>
@@ -190,7 +190,7 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-11 pl-9 pr-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary placeholder:text-text-secondary focus:border-border-strong focus:outline-none"
+              className="w-full h-11 pl-9 pr-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary placeholder:text-text-muted focus:border-ink focus:outline-none"
             />
           </div>
 
@@ -203,7 +203,7 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
                 setStatusFilter(e.target.value as any);
                 setCurrentPage(1);
               }}
-              className="h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+              className="h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
             >
               <option value="All">All Statuses</option>
               <option value="Compliant">Compliant Only</option>
@@ -221,7 +221,7 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
                 setCategoryFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="h-11 px-3 bg-base border border-border-subtle rounded-lg text-xs text-text-primary focus:border-border-strong focus:outline-none"
+              className="h-11 px-3 bg-base border-2 border-border-subtle rounded-xl text-xs text-text-primary focus:border-ink focus:outline-none"
             >
               {uniqueCategories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -234,10 +234,10 @@ export const ScientificDataTable: React.FC<ScientificDataTableProps> = ({ observ
       </div>
 
       {/* Observations Table */}
-      <div className="overflow-x-auto border border-border-subtle rounded-lg">
+      <div className="overflow-x-auto border-2 border-ink rounded-xl">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="bg-surface-elevated border-b border-border-subtle text-text-secondary">
+            <tr className="bg-brand-cobaltSoft border-b-2 border-ink text-text-primary">
               <th className="p-3">
                 <button
                   type="button"

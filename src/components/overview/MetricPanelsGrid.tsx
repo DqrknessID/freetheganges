@@ -140,16 +140,16 @@ const OVERVIEW_METRICS: OverviewMetricItem[] = [
 export const MetricPanelsGrid: React.FC<MetricPanelsGridProps> = ({ onNavigate }) => {
   const gridRef = useScrollReveal<HTMLDivElement>({ selector: '.metric-card', stagger: 0.06 });
 
-  const getStatusTextColor = (status: OverviewMetricItem['status']) => {
+  const getStatusBadgeClasses = (status: OverviewMetricItem['status']) => {
     switch (status) {
       case 'Critical':
       case 'Severe':
-        return 'text-accent-red';
+        return 'bg-brand-crimsonSoft text-brand-crimsonDark border border-brand-crimson/40';
       case 'Watchlist':
-        return 'text-accent-amber';
+        return 'bg-[#FEF3C7] dark:bg-[#3A280A] text-[#9A4306] dark:text-[#FBBF24] border border-[#D97706]/40 dark:border-[#F59E0B]/50';
       case 'Monitored':
       default:
-        return 'text-accent-green';
+        return 'bg-brand-emeraldSoft text-brand-emeraldDark dark:text-[#6EE7B7] border border-brand-emerald/40';
     }
   };
 
@@ -157,8 +157,8 @@ export const MetricPanelsGrid: React.FC<MetricPanelsGridProps> = ({ onNavigate }
     <section className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
         <div>
-          <h2 className="text-xl sm:text-2xl font-sans font-bold text-white flex items-center gap-2.5">
-            <Activity className="w-5 h-5 text-text-secondary" />
+          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-text-primary flex items-center gap-2.5">
+            <Activity className="w-5 h-5 text-brand-emerald" />
             Transboundary Environmental Metric Panels
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary mt-1">
@@ -168,10 +168,10 @@ export const MetricPanelsGrid: React.FC<MetricPanelsGridProps> = ({ onNavigate }
         <button
           type="button"
           onClick={() => onNavigate('indicators')}
-          className="min-h-[44px] px-3.5 py-2 text-xs font-medium text-text-secondary hover:text-text-primary hover:underline flex items-center gap-1.5 self-start sm:self-auto"
+          className="min-h-[44px] px-4 py-2 rounded-full bg-surface border-2 border-ink shadow-ink-sm text-xs font-semibold text-text-primary hover:bg-brand-cobaltSoft flex items-center gap-1.5 self-start sm:self-auto ftg-btn-press"
         >
           <span>All Scientific Charts</span>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-4 h-4 text-brand-cobalt" />
         </button>
       </div>
 
@@ -179,51 +179,51 @@ export const MetricPanelsGrid: React.FC<MetricPanelsGridProps> = ({ onNavigate }
         {OVERVIEW_METRICS.map((item) => (
           <div
             key={item.id}
-            className="metric-card bg-surface border border-border-subtle rounded-xl p-6 space-y-4 hover:border-border-strong transition-all flex flex-col justify-between"
+            className="metric-card bg-surface border-2 border-ink rounded-2xl p-6 space-y-4 shadow-ink-sm hover:-translate-y-0.5 hover:shadow-ink transition-all flex flex-col justify-between"
           >
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-text-secondary">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-text-secondary">
                   {item.category}
                 </span>
-                <span className={`text-[11px] font-medium ${getStatusTextColor(item.status)}`}>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${getStatusBadgeClasses(item.status)}`}>
                   {item.status}
                 </span>
               </div>
 
-              <div className="font-semibold text-text-primary text-sm line-clamp-1">
+              <div className="font-bold text-text-primary text-sm line-clamp-1">
                 {item.metric}
               </div>
 
               <div className="flex items-baseline gap-2 pt-1">
-                <span className="text-3xl font-bold font-mono text-text-primary tracking-tight">
+                <span className="text-3xl font-extrabold font-mono text-text-primary tracking-tight">
                   {item.value}
                 </span>
-                <span className="text-xs font-mono text-text-secondary">
+                <span className="text-xs font-mono text-text-secondary font-medium">
                   {item.unit}
                 </span>
               </div>
 
-              <p className="text-xs text-accent-red font-medium leading-relaxed">
+              <p className="text-xs text-brand-crimsonDark font-semibold leading-relaxed">
                 {item.exceedance}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-border-subtle/80 space-y-2.5 text-xs text-text-secondary">
+            <div className="pt-4 border-t border-border-subtle space-y-2.5 text-xs text-text-secondary">
               <div className="truncate text-text-secondary">
-                Location: <span className="text-text-primary">{item.location}</span>
+                Location: <span className="text-text-primary font-medium">{item.location}</span>
               </div>
-              <div className="flex justify-between items-center text-[11px]">
+              <div className="flex justify-between items-center gap-2 text-[11px]">
                 <span className="truncate">Source: {item.source}</span>
-                <span className="text-text-secondary shrink-0 font-mono">Conf: {item.confidence}%</span>
+                <span className="text-text-primary shrink-0 font-mono font-semibold">Conf: {item.confidence}%</span>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate(item.targetView)}
-                className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-elevated hover:bg-surface-hover border border-border-subtle hover:border-border-strong text-text-primary text-xs font-medium flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-surface-elevated hover:bg-brand-emerald hover:text-[#FFFDF8] border-2 border-ink text-text-primary text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Examine in {item.targetView === 'atlas' ? 'Atlas' : 'Indicators'}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
