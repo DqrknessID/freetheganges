@@ -104,7 +104,7 @@ describe('Tier 2: Environmental Atlas GIS & Map Inspector', () => {
     expect(screen.getByRole('button', { name: /Toggle Fullscreen/i })).toBeInTheDocument();
   });
 
-  it('closes the inspector dossier panel when close button is clicked', async () => {
+  it('closes and reopens the inspector dossier panel when buttons are clicked', async () => {
     const user = userEvent.setup();
     render(<EnvironmentalAtlas />);
 
@@ -114,6 +114,11 @@ describe('Tier 2: Environmental Atlas GIS & Map Inspector', () => {
 
     expect(screen.queryByText(/CRITICAL SEVERITY/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Close Location Dossier/i })).not.toBeInTheDocument();
+
+    const reopenBtn = screen.getByRole('button', { name: /Open Location Dossier/i });
+    await user.click(reopenBtn);
+
+    expect(screen.getByText(/CRITICAL SEVERITY/i)).toBeInTheDocument();
   });
 });
 

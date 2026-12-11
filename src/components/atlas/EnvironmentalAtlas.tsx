@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Map, Layers, FileText } from 'lucide-react';
+import React, { useState, useCallback } from 'react';
+import { Map, Layers, FileText, PanelRightOpen } from 'lucide-react';
 import { SeverityTier } from '../../types';
 import { hotspotsData } from '../../data';
 import { LayerFilterPanel } from './LayerFilterPanel';
@@ -25,10 +25,11 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
   const [searchQuery, setSearchQuery] = useState(initialSearch);
 
   // Active selected inspector entity (defaults to Kanpur Jajmau)
-  const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>({
+  const [selectedEntity, setSelectedEntity] = useState<SelectedEntity>({
     type: 'hotspot',
     data: hotspotsData[0],
   });
+  const [isInspectorOpen, setIsInspectorOpen] = useState(true);
 
   // Mobile view tab: 'map' | 'layers' | 'inspector'
   const [mobileTab, setMobileTab] = useState<'map' | 'layers' | 'inspector'>('map');
@@ -55,14 +56,20 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
     setIsFullscreen((prev) => !prev);
   };
 
-  const handleSelectEntity = (entity: SelectedEntity) => {
+  const handleSelectEntity = useCallback((entity: SelectedEntity) => {
     setSelectedEntity(entity);
+    setIsInspectorOpen(true);
     setMobileTab('inspector');
-  };
+  }, []);
 
   const handleCloseInspector = () => {
-    setSelectedEntity(null);
+    setIsInspectorOpen(false);
     setMobileTab('map');
+  };
+
+  const handleOpenInspector = () => {
+    setIsInspectorOpen(true);
+    setMobileTab('inspector');
   };
 
   return (
@@ -133,12 +140,9 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         </button>
         <button
           type="button"
-          disabled={!selectedEntity}
-          onClick={() => setMobileTab('inspector')}
+          onClick={handleOpenInspector}
           className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
-            !selectedEntity
-              ? 'text-text-secondary/50 bg-surface-elevated/40 cursor-not-allowed'
-              : mobileTab === 'inspector'
+            isInspectorOpen && mobileTab === 'inspector'
               ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm'
               : 'text-text-secondary hover:text-text-primary bg-surface-elevated/60'
           }`}
@@ -194,6 +198,19 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
             <MapLegend />
           </div>
 
+          {/* Floating Reopen Dossier Button when panel is closed */}
+          {!isInspectorOpen && (
+            <button
+              type="button"
+              onClick={handleOpenInspector}
+              className="hidden lg:flex items-center gap-2 absolute top-4 right-4 z-20 px-3 py-2 rounded-xl bg-surface border-2 border-ink shadow-ink-sm text-xs font-semibold text-text-primary hover:bg-surface-hover transition-colors"
+              aria-label="Open Location Dossier"
+            >
+              <PanelRightOpen className="w-4 h-4" />
+              <span>Location Dossier</span>
+            </button>
+          )}
+
           {/* Leaflet Map Canvas */}
           <AtlasMapCanvas
             showRivers={showRivers}
@@ -211,9 +228,9 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         </div>
 
         {/* Right Inspector Dossier Panel */}
-        {selectedEntity && (
+        {isInspectorOpen && (
           <div
-            className={`${
+            className={`animate-panel-slide-in ${
               mobileTab === 'inspector'
                 ? 'absolute inset-0 z-30 flex flex-col w-full h-full bg-surface'
                 : 'hidden lg:flex shrink-0'

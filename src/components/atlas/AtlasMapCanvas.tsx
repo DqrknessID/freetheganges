@@ -45,6 +45,8 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
   const baseTileLayerRef = useRef<L.TileLayer | null>(null);
   const refTileLayerRef = useRef<L.TileLayer | null>(null);
   const fallbackTriggeredRef = useRef<boolean>(false);
+  const onSelectEntityRef = useRef(onSelectEntity);
+  onSelectEntityRef.current = onSelectEntity;
 
   // Layer group refs
   const riversLayerRef = useRef<L.LayerGroup | null>(null);
@@ -221,12 +223,12 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       });
 
       polyline.on('click', () => {
-        onSelectEntity({ type: 'river', data: river });
+        onSelectEntityRef.current({ type: 'river', data: river });
       });
 
       polyline.addTo(group);
     });
-  }, [showRivers, searchQuery, onSelectEntity, isDark]);
+  }, [showRivers, searchQuery, isDark]);
 
   // Update Hotspots Layer
   useEffect(() => {
@@ -282,12 +284,12 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       });
 
       marker.on('click', () => {
-        onSelectEntity({ type: 'hotspot', data: hotspot });
+        onSelectEntityRef.current({ type: 'hotspot', data: hotspot });
       });
 
       marker.addTo(group);
     });
-  }, [showHotspots, selectedSeverity, searchQuery, onSelectEntity]);
+  }, [showHotspots, selectedSeverity, searchQuery]);
 
   // Update Industrial Facilities Layer
   useEffect(() => {
@@ -338,12 +340,12 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       });
 
       marker.on('click', () => {
-        onSelectEntity({ type: 'industry', data: facility });
+        onSelectEntityRef.current({ type: 'industry', data: facility });
       });
 
       marker.addTo(group);
     });
-  }, [showIndustries, searchQuery, onSelectEntity]);
+  }, [showIndustries, searchQuery]);
 
   // Update Monitoring Stations Layer
   useEffect(() => {
@@ -390,12 +392,12 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       });
 
       marker.on('click', () => {
-        onSelectEntity({ type: 'station', data: station });
+        onSelectEntityRef.current({ type: 'station', data: station });
       });
 
       marker.addTo(group);
     });
-  }, [showStations, searchQuery, onSelectEntity]);
+  }, [showStations, searchQuery]);
 
   // Update Ecological Zones Layer
   useEffect(() => {
@@ -439,12 +441,12 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       });
 
       marker.on('click', () => {
-        onSelectEntity({ type: 'ecozone', data: zone });
+        onSelectEntityRef.current({ type: 'ecozone', data: zone });
       });
 
       marker.addTo(group);
     });
-  }, [showEcoZones, searchQuery, onSelectEntity]);
+  }, [showEcoZones, searchQuery]);
 
   // Update Esri tile layers on Light/Dark mode change
   useEffect(() => {

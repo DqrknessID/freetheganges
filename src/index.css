@@ -178,6 +178,22 @@ body {
   transform-origin: center;
 }
 
+/* Smooth slide-in for inspector dossier panel */
+@keyframes panel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-panel-slide-in {
+  animation: panel-slide-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Accessible focus outline */
 :focus-visible {
   outline: 2px solid rgb(var(--color-accent-cyan));
