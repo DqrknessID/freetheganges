@@ -1,5 +1,6 @@
-import React, { useState, useCallback } from 'react';
-import { Map, Layers, FileText, PanelRightOpen } from 'lucide-react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { Map, Layers, FileText, PanelRightOpen, PanelLeftOpen } from 'lucide-react';
 import { SeverityTier } from '../../types';
 import { hotspotsData } from '../../data';
 import { LayerFilterPanel } from './LayerFilterPanel';
@@ -29,7 +30,11 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
     type: 'hotspot',
     data: hotspotsData[0],
   });
+  const [isLayersOpen, setIsLayersOpen] = useState(true);
   const [isInspectorOpen, setIsInspectorOpen] = useState(true);
+
+  const layersPanelRef = useRef<HTMLDivElement>(null);
+  const inspectorPanelRef = useRef<HTMLDivElement>(null);
 
   // Mobile view tab: 'map' | 'layers' | 'inspector'
   const [mobileTab, setMobileTab] = useState<'map' | 'layers' | 'inspector'>('map');
@@ -71,6 +76,58 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
     setIsInspectorOpen(true);
     setMobileTab('inspector');
   };
+
+  const handleCloseLayers = () => {
+    setIsLayersOpen(false);
+    setMobileTab('map');
+  };
+
+  const handleOpenLayers = () => {
+    setIsLayersOpen(true);
+    setMobileTab('layers');
+  };
+
+  useEffect(() => {
+    const el = layersPanelRef.current;
+    if (!isLayersOpen || !el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        el,
+        { x: -24, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.35,
+          ease: 'power3.out',
+          overwrite: true,
+          clearProps: 'transform,opacity,visibility',
+        }
+      );
+    });
+    return () => mm.revert();
+  }, [isLayersOpen]);
+
+  useEffect(() => {
+    const el = inspectorPanelRef.current;
+    if (!isInspectorOpen || !el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        el,
+        { x: 24, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.35,
+          ease: 'power3.out',
+          overwrite: true,
+          clearProps: 'transform,opacity,visibility',
+        }
+      );
+    });
+    return () => mm.revert();
+  }, [isInspectorOpen]);
 
   return (
     <div 
@@ -127,9 +184,9 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         </button>
         <button
           type="button"
-          onClick={() => setMobileTab('layers')}
+          onClick={handleOpenLayers}
           className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
-            mobileTab === 'layers'
+            isLayersOpen && mobileTab === 'layers'
               ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm'
               : 'text-text-secondary hover:text-text-primary bg-surface-elevated/60'
           }`}
@@ -156,31 +213,34 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
       {/* Tri-Pane Main View Area */}
       <div className="flex-1 flex overflow-hidden relative">
         {/* Left Filter & Layer Rail */}
-        <div
-          className={`${
-            mobileTab === 'layers'
-              ? 'absolute inset-0 z-30 flex flex-col w-full h-full bg-surface'
-              : 'hidden lg:flex shrink-0'
-          }`}
-        >
-          <LayerFilterPanel
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            showRivers={showRivers}
-            onToggleRivers={setShowRivers}
-            showHotspots={showHotspots}
-            onToggleHotspots={setShowHotspots}
-            showIndustries={showIndustries}
-            onToggleIndustries={setShowIndustries}
-            showStations={showStations}
-            onToggleStations={setShowStations}
-            showEcoZones={showEcoZones}
-            onToggleEcoZones={setShowEcoZones}
-            selectedSeverity={selectedSeverity}
-            onSelectSeverity={setSelectedSeverity}
-            onClose={() => setMobileTab('map')}
-          />
-        </div>
+        {isLayersOpen && (
+          <div
+            ref={layersPanelRef}
+            className={`${
+              mobileTab === 'layers'
+                ? 'max-lg:absolute max-lg:inset-0 max-lg:z-30 flex flex-col max-lg:w-full max-lg:h-full bg-surface lg:flex shrink-0'
+                : 'hidden lg:flex shrink-0'
+            }`}
+          >
+            <LayerFilterPanel
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              showRivers={showRivers}
+              onToggleRivers={setShowRivers}
+              showHotspots={showHotspots}
+              onToggleHotspots={setShowHotspots}
+              showIndustries={showIndustries}
+              onToggleIndustries={setShowIndustries}
+              showStations={showStations}
+              onToggleStations={setShowStations}
+              showEcoZones={showEcoZones}
+              onToggleEcoZones={setShowEcoZones}
+              selectedSeverity={selectedSeverity}
+              onSelectSeverity={setSelectedSeverity}
+              onClose={handleCloseLayers}
+            />
+          </div>
+        )}
 
         {/* Center Map Canvas Area (Fluid Flex-1, always full width on mobile/tablet) */}
         <div role="region" aria-label="Environmental Atlas Map Canvas" className="flex-1 bg-base relative flex flex-col justify-between overflow-hidden w-full h-full">
@@ -198,12 +258,25 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
             <MapLegend />
           </div>
 
-          {/* Floating Reopen Dossier Button when panel is closed */}
+          {/* Floating Reopen Layers Button when left panel is closed */}
+          {!isLayersOpen && (
+            <button
+              type="button"
+              onClick={handleOpenLayers}
+              className="hidden lg:flex items-center gap-2 absolute top-14 left-4 z-20 px-3 py-2 rounded-xl bg-surface border-2 border-ink shadow-ink-sm text-xs font-semibold text-text-primary hover:bg-surface-hover transition-colors"
+              aria-label="Open Layers & Filters"
+            >
+              <PanelLeftOpen className="w-4 h-4" />
+              <span>Layers &amp; Filters</span>
+            </button>
+          )}
+
+          {/* Floating Reopen Dossier Button when right panel is closed */}
           {!isInspectorOpen && (
             <button
               type="button"
               onClick={handleOpenInspector}
-              className="hidden lg:flex items-center gap-2 absolute top-4 right-4 z-20 px-3 py-2 rounded-xl bg-surface border-2 border-ink shadow-ink-sm text-xs font-semibold text-text-primary hover:bg-surface-hover transition-colors"
+              className="hidden lg:flex items-center gap-2 absolute bottom-4 right-4 z-20 px-3 py-2 rounded-xl bg-surface border-2 border-ink shadow-ink-sm text-xs font-semibold text-text-primary hover:bg-surface-hover transition-colors"
               aria-label="Open Location Dossier"
             >
               <PanelRightOpen className="w-4 h-4" />
@@ -230,9 +303,10 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         {/* Right Inspector Dossier Panel */}
         {isInspectorOpen && (
           <div
-            className={`animate-panel-slide-in ${
+            ref={inspectorPanelRef}
+            className={`${
               mobileTab === 'inspector'
-                ? 'absolute inset-0 z-30 flex flex-col w-full h-full bg-surface'
+                ? 'max-lg:absolute max-lg:inset-0 max-lg:z-30 flex flex-col max-lg:w-full max-lg:h-full bg-surface lg:flex shrink-0'
                 : 'hidden lg:flex shrink-0'
             }`}
           >

@@ -120,6 +120,22 @@ describe('Tier 2: Environmental Atlas GIS & Map Inspector', () => {
 
     expect(screen.getByText(/CRITICAL SEVERITY/i)).toBeInTheDocument();
   });
+
+  it('closes and reopens the layers & filters panel when buttons are clicked', async () => {
+    const user = userEvent.setup();
+    render(<EnvironmentalAtlas />);
+
+    expect(screen.getByText(/Cartographic Layers/i)).toBeInTheDocument();
+    const closeLayersBtn = screen.getByRole('button', { name: /Close Layers & Filters/i });
+    await user.click(closeLayersBtn);
+
+    expect(screen.queryByText(/Cartographic Layers/i)).not.toBeInTheDocument();
+
+    const reopenLayersBtn = screen.getByRole('button', { name: /Open Layers & Filters/i });
+    await user.click(reopenLayersBtn);
+
+    expect(screen.getByText(/Cartographic Layers/i)).toBeInTheDocument();
+  });
 });
 
 describe('Tier 2: Scientific Environmental Indicators & Visualizations', () => {

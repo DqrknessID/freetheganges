@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { 
   AlertTriangle, 
   MapPin, 
@@ -34,6 +35,28 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
   selectedEntity,
   onClose,
 }) => {
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        el,
+        { x: 14, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.3,
+          ease: 'power2.out',
+          overwrite: true,
+          clearProps: 'transform,opacity,visibility',
+        }
+      );
+    });
+    return () => mm.revert();
+  }, [selectedEntity]);
   const renderHotspot = (hotspot: HotspotLocation) => {
     const isCritical = hotspot.severity === 'Critical';
 
@@ -389,11 +412,13 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
           </button>
         </div>
       )}
-      {selectedEntity.type === 'hotspot' && renderHotspot(selectedEntity.data)}
-      {selectedEntity.type === 'industry' && renderIndustry(selectedEntity.data)}
-      {selectedEntity.type === 'station' && renderStation(selectedEntity.data)}
-      {selectedEntity.type === 'ecozone' && renderEcoZone(selectedEntity.data)}
-      {selectedEntity.type === 'river' && renderRiver(selectedEntity.data)}
+      <div ref={contentRef} className="space-y-5">
+        {selectedEntity.type === 'hotspot' && renderHotspot(selectedEntity.data)}
+        {selectedEntity.type === 'industry' && renderIndustry(selectedEntity.data)}
+        {selectedEntity.type === 'station' && renderStation(selectedEntity.data)}
+        {selectedEntity.type === 'ecozone' && renderEcoZone(selectedEntity.data)}
+        {selectedEntity.type === 'river' && renderRiver(selectedEntity.data)}
+      </div>
     </aside>
   );
 };
