@@ -103,6 +103,18 @@ describe('Tier 2: Environmental Atlas GIS & Map Inspector', () => {
     expect(screen.getByRole('button', { name: /Reset Map Bounds to GBM Basin/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Toggle Fullscreen/i })).toBeInTheDocument();
   });
+
+  it('closes the inspector dossier panel when close button is clicked', async () => {
+    const user = userEvent.setup();
+    render(<EnvironmentalAtlas />);
+
+    expect(screen.getByText(/CRITICAL SEVERITY/i)).toBeInTheDocument();
+    const closeBtn = screen.getByRole('button', { name: /Close Location Dossier/i });
+    await user.click(closeBtn);
+
+    expect(screen.queryByText(/CRITICAL SEVERITY/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Close Location Dossier/i })).not.toBeInTheDocument();
+  });
 });
 
 describe('Tier 2: Scientific Environmental Indicators & Visualizations', () => {

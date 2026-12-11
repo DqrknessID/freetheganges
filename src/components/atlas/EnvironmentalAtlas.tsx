@@ -25,7 +25,7 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
   const [searchQuery, setSearchQuery] = useState(initialSearch);
 
   // Active selected inspector entity (defaults to Kanpur Jajmau)
-  const [selectedEntity, setSelectedEntity] = useState<SelectedEntity>({
+  const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>({
     type: 'hotspot',
     data: hotspotsData[0],
   });
@@ -58,6 +58,11 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
   const handleSelectEntity = (entity: SelectedEntity) => {
     setSelectedEntity(entity);
     setMobileTab('inspector');
+  };
+
+  const handleCloseInspector = () => {
+    setSelectedEntity(null);
+    setMobileTab('map');
   };
 
   return (
@@ -128,9 +133,12 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         </button>
         <button
           type="button"
+          disabled={!selectedEntity}
           onClick={() => setMobileTab('inspector')}
           className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
-            mobileTab === 'inspector'
+            !selectedEntity
+              ? 'text-text-secondary/50 bg-surface-elevated/40 cursor-not-allowed'
+              : mobileTab === 'inspector'
               ? 'bg-brand-emerald text-[#FFFDF8] border-2 border-ink shadow-ink-sm'
               : 'text-text-secondary hover:text-text-primary bg-surface-elevated/60'
           }`}
@@ -203,18 +211,20 @@ export const EnvironmentalAtlas: React.FC<EnvironmentalAtlasProps> = ({ initialS
         </div>
 
         {/* Right Inspector Dossier Panel */}
-        <div
-          className={`${
-            mobileTab === 'inspector'
-              ? 'absolute inset-0 z-30 flex flex-col w-full h-full bg-surface'
-              : 'hidden lg:flex shrink-0'
-          }`}
-        >
-          <LocationInspector
-            selectedEntity={selectedEntity}
-            onClose={() => setMobileTab('map')}
-          />
-        </div>
+        {selectedEntity && (
+          <div
+            className={`${
+              mobileTab === 'inspector'
+                ? 'absolute inset-0 z-30 flex flex-col w-full h-full bg-surface'
+                : 'hidden lg:flex shrink-0'
+            }`}
+          >
+            <LocationInspector
+              selectedEntity={selectedEntity}
+              onClose={handleCloseInspector}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

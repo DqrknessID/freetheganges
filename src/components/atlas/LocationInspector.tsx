@@ -375,16 +375,17 @@ export const LocationInspector: React.FC<LocationInspectorProps> = ({
       className="w-full lg:w-96 h-full bg-surface border-l-2 border-ink flex flex-col shrink-0 overflow-y-auto p-5 space-y-5"
     >
       {onClose && (
-        <div className="flex items-center justify-between lg:hidden pb-3 border-b-2 border-ink">
+        <div className="flex items-center justify-between pb-3 border-b-2 border-ink">
           <span className="text-xs font-semibold text-text-primary">Location Dossier</span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-3 py-1.5 rounded-full bg-surface-elevated border-2 border-ink text-text-primary hover:bg-surface-hover text-xs font-semibold flex items-center gap-1.5"
-            aria-label="Back to Map"
+            className="min-h-[36px] lg:min-h-[32px] px-3 py-1 rounded-full bg-surface-elevated border-2 border-ink text-text-primary hover:bg-surface-hover text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            aria-label="Close Location Dossier"
+            title="Close and return to Environmental Atlas"
           >
-            <X className="w-4 h-4" />
-            <span>Back to Map</span>
+            <X className="w-3.5 h-3.5" />
+            <span>Close</span>
           </button>
         </div>
       )}

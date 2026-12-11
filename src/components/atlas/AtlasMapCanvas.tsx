@@ -140,7 +140,20 @@ export const AtlasMapCanvas: React.FC<AtlasMapCanvasProps> = ({
       console.warn('Leaflet map initialization skipped or limited in current runtime:', err);
     }
 
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && mapContainerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        try {
+          mapInstanceRef.current?.invalidateSize();
+        } catch {
+          // ignore in test
+        }
+      });
+      resizeObserver.observe(mapContainerRef.current);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       if (mapInstanceRef.current) {
         try {
           mapInstanceRef.current.remove();
